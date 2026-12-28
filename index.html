@@ -2,6 +2,9 @@
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Warung Seblak Gacogan Live</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#c9261b">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KPGNpcmNsZSBjeD0iMjU2IiBjeT0iMjU2IiByPSIyNDYiIGZpbGw9IiMyYTEyMTAiIHN0cm9rZT0iI2ZmYjM0NyIgc3Ryb2tlLXdpZHRoPSIxNCIvPgo8Y2lyY2xlIGN4PSIyNTYiIGN5PSIyNTYiIHI9IjIyMCIgZmlsbD0iI2M5MjYxYiIvPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmY0ZGUiIHN0cm9rZS13aWR0aD0iMTMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTTE4OCAxNjhjLTI0LTI2IDIyLTQyIDAtNzIiLz48cGF0aCBkPSJNMjUwIDE1OGMtMjQtMjggMjItNDYgMC03OCIvPjxwYXRoIGQ9Ik0zMTIgMTY4Yy0yNC0yNiAyMi00MiAwLTcyIi8+PC9nPgo8ZWxsaXBzZSBjeD0iMjU2IiBjeT0iMjE4IiByeD0iMTQwIiByeT0iMzQiIGZpbGw9IiNmZmY0ZGUiLz4KPGVsbGlwc2UgY3g9IjI1NiIgY3k9IjIyMCIgcng9IjEyMiIgcnk9IjI0IiBmaWxsPSIjZjA2NDFlIi8+CjxnIGZpbGw9IiNmZmQ1NjYiPjxjaXJjbGUgY3g9IjIwNSIgY3k9IjIxNyIgcj0iMTQiLz48Y2lyY2xlIGN4PSIyNjIiIGN5PSIyMjYiIHI9IjEyIi8+PC9nPgo8cGF0aCBkPSJNMjM4IDIwN3EyMi0xNCA0NCAzcS0yMCAxMi00NC0zeiIgZmlsbD0iI2ZmZjRkZSIvPgo8cGF0aCBkPSJNMTE4IDIyNHExMCAxMTAgMTM4IDExMnExMjgtMiAxMzgtMTEycS00MCAzNi0xMzggMzZ0LTEzOC0zNnoiIGZpbGw9IiNmZmY0ZGUiLz4KPHBhdGggZD0iTTMzMCAyMTRxNjItOCA3Mi02NnExNCA3NC01MiA5NnEtMjIgNC0yMC0zMHoiIGZpbGw9IiNlODIzMWEiIHN0cm9rZT0iI2ZmZjRkZSIgc3Ryb2tlLXdpZHRoPSI3Ii8+CjxwYXRoIGQ9Ik00MDIgMTQ4cS0yLTI0IDIwLTMyIiBmaWxsPSJub25lIiBzdHJva2U9IiM1ZmJmNGEiIHN0cm9rZS13aWR0aD0iMTMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8ZyBmb250LWZhbWlseT0iJ0FyaWFsIEJsYWNrJyxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iOTAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4KPHRleHQgeD0iMjU2IiB5PSIzOTQiIGZvbnQtc2l6ZT0iNjYiIGZpbGw9IiNmZmY0ZGUiPlNFQkxBSzwvdGV4dD4KPHRleHQgeD0iMjU2IiB5PSI0NDAiIGZvbnQtc2l6ZT0iNDAiIGZpbGw9IiNmZmNjNGQiIGxldHRlci1zcGFjaW5nPSIzIj5HQUNPR0FOPC90ZXh0PjwvZz4KPC9zdmc+Cg==">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -4634,4 +4637,11 @@ three/build/three.module.js:
    *)
 */
 </script>
+<button id="installBtn" type="button" style="position:fixed;left:50%;bottom:8px;transform:translateX(-50%);z-index:30;padding:9px 16px;border:2px solid #ffb347;border-radius:999px;background:#c9261b;color:#fff;font-size:13px;font-weight:700;white-space:nowrap">📲 Instal aplikasi</button>
+<script>(()=>{let b=document.getElementById("installBtn"),ask=null,standalone=matchMedia("(display-mode: standalone),(display-mode: fullscreen)").matches||navigator.standalone;
+if(standalone)b.remove();
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();ask=e});
+addEventListener("appinstalled",()=>b.remove());
+b.onclick=async()=>{if(ask){ask.prompt();await ask.userChoice;ask=null}else alert("Buka halaman ini di Chrome (menu ⋮ → Buka di Chrome), lalu menu ⋮ → Instal aplikasi atau Tambahkan ke layar utama.")};
+if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{})})();</script>
 </body></html>
